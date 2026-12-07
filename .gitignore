@@ -236,3 +236,9 @@ __marimo__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Imagens enviadas pelo painel administrativo
+app/static/uploads/produtos/*
+!app/static/uploads/produtos/.gitkeep
+# Utilitário local de administração
+scripts/resetar_senha_admin.py

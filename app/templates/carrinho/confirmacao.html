@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Solicitação registrada | Empório Iguaçu{% endblock %}
+
+{% block content %}
+
+<section class="confirmation-page">
+
+    <div class="confirmation-card">
+
+        <span class="eyebrow">EMPÓRIO IGUAÇU</span>
+
+        <div class="confirmation-icon" aria-hidden="true">
+            ✓
+        </div>
+
+        <h1>Solicitação registrada!</h1>
+
+        <p>
+            Sua encomenda foi registrada em nosso sistema.
+        </p>
+
+        <div class="order-number">
+            Número da encomenda
+
+            <strong>#{{ encomenda.id }}</strong>
+        </div>
+
+        <div class="confirmation-details">
+
+            <p>
+                <strong>Cliente:</strong>
+                {{ encomenda.cliente_nome }}
+            </p>
+
+            <p>
+                <strong>Telefone:</strong>
+                {{ encomenda.cliente_telefone }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ encomenda.status|capitalize }}
+            </p>
+
+            <p>
+                <strong>Total estimado:</strong>
+                R$ {{ "%.2f"|format(encomenda.total)|replace(".", ",") }}
+            </p>
+
+        </div>
+
+        <h2>Itens da encomenda</h2>
+
+        {% for item in encomenda.itens %}
+
+            <div class="confirmation-item">
+
+                <div>
+                    <strong>{{ item.produto_nome }}</strong>
+                    <p>{{ item.variacao_nome }}</p>
+
+                    <small>
+                        {{ "%.3f"|format(item.quantidade)|replace(".", ",") }}
+                        {{ item.unidade_venda }}
+                    </small>
+                </div>
+
+                <strong>
+                    R$ {{ "%.2f"|format(item.subtotal)|replace(".", ",") }}
+                </strong>
+
+            </div>
+
+        {% endfor %}
+
+        <p class="confirmation-note">
+            A disponibilidade dos produtos e os detalhes finais
+            serão confirmados pela loja. Guarde o número da sua encomenda.
+        </p>
+
+        <a
+            href="{{ url_for('main.index') }}"
+            class="admin-button"
+        >
+            Voltar ao catálogo
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

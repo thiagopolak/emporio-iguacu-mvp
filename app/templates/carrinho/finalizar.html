@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Finalizar pedido | Empório Iguaçu{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="section-heading">
+        <span class="eyebrow">FINALIZAÇÃO</span>
+
+        <h1>Dados para sua encomenda</h1>
+
+        <p>
+            Informe seus dados para registrar sua solicitação.
+        </p>
+    </div>
+
+    <div class="checkout-grid">
+
+        <section class="checkout-form-card">
+
+            <h2>Seus dados</h2>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-field">
+                    {{ form.nome.label }}
+
+                    {{ form.nome(
+                        class="form-control",
+                        placeholder="Digite seu nome completo"
+                    ) }}
+
+                    {% for erro in form.nome.errors %}
+                        <span class="field-error">{{ erro }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-field">
+                    {{ form.telefone.label }}
+
+                    {{ form.telefone(
+                        class="form-control",
+                        placeholder="(41) 99999-9999"
+                    ) }}
+
+                    {% for erro in form.telefone.errors %}
+                        <span class="field-error">{{ erro }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-field">
+                    {{ form.observacoes.label }}
+
+                    {{ form.observacoes(
+                        class="form-control",
+                        rows="4",
+                        placeholder="Alguma informação adicional sobre seu pedido?"
+                    ) }}
+
+                    {% for erro in form.observacoes.errors %}
+                        <span class="field-error">{{ erro }}</span>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="admin-button">
+                    Enviar solicitação
+                </button>
+
+            </form>
+
+            <p class="privacy-note">
+                Os dados informados serão utilizados para identificar
+                sua solicitação e permitir o contato sobre a encomenda.
+            </p>
+
+        </section>
+
+        <aside class="checkout-summary">
+
+            <h2>Resumo do pedido</h2>
+
+            {% for item in itens %}
+
+                <div class="checkout-summary-item">
+
+                    <div>
+                        <strong>
+                            {{ item.variacao.produto.nome }}
+                        </strong>
+
+                        <p>{{ item.variacao.nome }}</p>
+
+                        <small>
+                            {{ "%.3f"|format(item.quantidade)|replace(".", ",") }}
+                            {{ item.variacao.unidade_venda }}
+                        </small>
+                    </div>
+
+                    <strong>
+                        R$ {{ "%.2f"|format(item.subtotal)|replace(".", ",") }}
+                    </strong>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="checkout-total">
+                <span>Total estimado</span>
+
+                <strong>
+                    R$ {{ "%.2f"|format(total)|replace(".", ",") }}
+                </strong>
+            </div>
+
+            <p>
+                O valor é estimado e será confirmado pela loja.
+            </p>
+
+        </aside>
+
+    </div>
+
+    <a
+        href="{{ url_for('carrinho.visualizar') }}"
+        class="continue-shopping"
+    >
+        Voltar ao carrinho
+    </a>
+
+</section>
+
+{% endblock %}

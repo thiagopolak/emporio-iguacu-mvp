@@ -18,18 +18,32 @@
 
     <div class="admin-card">
 
-        <h2>Gerenciamento de produtos</h2>
-
-        <p>
-            Nesta área serão disponibilizadas as ferramentas
-            para cadastro, edição e gerenciamento do catálogo.
-        </p>
-
-        <span class="feature-status">
-            Módulo em desenvolvimento
-        </span>
+        <a
+        href="{{ url_for('admin.produtos') }}"
+        class="admin-button"
+        >
+        Gerenciar produtos
+        </a>
 
     </div>
+
+    <div class="admin-card">
+
+    <h2>Encomendas</h2>
+
+    <p>
+        Consulte os pedidos realizados pelos clientes,
+        confira os itens e acompanhe o andamento das solicitações.
+    </p>
+
+    <a
+        href="{{ url_for('admin.encomendas') }}"
+        class="admin-button"
+    >
+        Gerenciar encomendas
+    </a>
+
+</div>
 
     <form
         method="POST"
