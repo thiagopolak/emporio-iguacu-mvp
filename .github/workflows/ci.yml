@@ -1,0 +1,68 @@
+
+name: CI - Testes do Emporio Iguacu
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes automatizados
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: emporio_app
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: emporio_iguacu_test
+
+        ports:
+          - 5432:5432
+
+        options: >-
+          --health-cmd "pg_isready -U emporio_app -d emporio_iguacu_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_USER: emporio_app
+      DB_PASSWORD: ci_test_password
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: emporio_iguacu_test
+      TEST_DB_NAME: emporio_iguacu_test
+      SECRET_KEY: ci-secret-key-for-tests
+      FLASK_DEBUG: "false"
+
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Atualizar pip
+        run: python -m pip install --upgrade pip
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Executar testes e calcular cobertura
+        run: |
+          python -m pytest -v --cov=app --cov-branch --cov-report=term-missing
