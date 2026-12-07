@@ -1,5 +1,4 @@
 from flask import Flask
-
 from config import Config
 from app.extensions import db, migrate, login_manager
 
@@ -40,7 +39,9 @@ def create_app(test_config=None):
     from app.routes.main import main_bp
     from app.routes.auth import auth_bp
     from app.routes.admin import admin_bp
+    from app.routes.carrinho import carrinho_bp
 
+    app.register_blueprint(carrinho_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Encomendas | Empório Iguaçu{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <span class="eyebrow">GESTÃO DA LOJA</span>
+
+    <h1>Encomendas recebidas</h1>
+
+    <p>
+        Consulte as solicitações realizadas pelos clientes
+        e acompanhe o andamento dos pedidos.
+    </p>
+
+    <a
+        href="{{ url_for('admin.dashboard') }}"
+        class="admin-button"
+    >
+        Voltar ao painel
+    </a>
+
+    {% if encomendas %}
+
+        <div class="orders-list">
+
+            {% for encomenda in encomendas %}
+
+                <article class="order-card">
+
+                    <div class="order-card-header">
+
+                        <div>
+                            <span class="order-number-label">
+                                Encomenda
+                            </span>
+
+                            <h2>#{{ encomenda.id }}</h2>
+                        </div>
+
+                        <span class="status-badge status-{{ encomenda.status }}">
+                            {{ status_labels.get(encomenda.status, encomenda.status) }}
+                        </span>
+
+                    </div>
+
+                    <div class="order-card-info">
+
+                        <p>
+                            <strong>Cliente:</strong>
+                            {{ encomenda.cliente_nome }}
+                        </p>
+
+                        <p>
+                            <strong>Telefone:</strong>
+                            {{ encomenda.cliente_telefone }}
+                        </p>
+
+                        <p>
+                            <strong>Itens:</strong>
+                            {{ encomenda.itens|length }}
+                        </p>
+
+                        <p>
+                            <strong>Data:</strong>
+                            {{ encomenda.criado_em.strftime("%d/%m/%Y %H:%M") }}
+                        </p>
+
+                    </div>
+
+                    <div class="order-card-footer">
+
+                        <div>
+                            <span>Total estimado</span>
+
+                            <strong>
+                                R$ {{ "%.2f"|format(encomenda.total)|replace(".", ",") }}
+                            </strong>
+                        </div>
+
+                        <a
+                            href="{{ url_for('admin.detalhe_encomenda', encomenda_id=encomenda.id) }}"
+                            class="admin-button"
+                        >
+                            Ver detalhes
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-catalog">
+
+            <h3>Nenhuma encomenda recebida.</h3>
+
+            <p>
+                Quando os clientes enviarem solicitações,
+                elas aparecerão nesta página.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

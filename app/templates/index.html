@@ -22,6 +22,17 @@
         <span class="eyebrow">NOSSO CATÁLOGO</span>
         <h2>Conheça nossos produtos</h2>
         <p>Confira as opções disponíveis em nossa loja.</p>
+        <p class="catalog-instructions">
+            Escolha o produto, selecione a variação e informe
+            a quantidade desejada em quilogramas (kg).
+            Depois, clique em Adicionar ao carrinho.
+        </p>
+        <a
+            href="{{ url_for('carrinho.visualizar') }}"
+            class="cart-link"
+        >
+            Ver meu carrinho
+        </a>
     </div>
 
     {% set possui_produtos = namespace(valor=false) %}
@@ -47,6 +58,12 @@
                     {% for produto in categoria.produtos %}
 
                         <article class="product-card">
+                            <img
+                                src="{% if produto.imagem %}{{ url_for('static', filename='uploads/produtos/' ~ produto.imagem) }}{% else %}{{ url_for('static', filename='images/produto-sem-imagem.svg') }}{% endif %}"
+                                alt="Fotografia de {{ produto.nome }}"
+                                class="product-image"
+                                loading="lazy"
+                            >
 
                             <span class="category">
                                 {{ categoria.nome }}
@@ -68,10 +85,57 @@
                                             {{ variacao.nome }}
                                         </span>
 
+                                        <div class="variation-purchase">
+
                                         <span class="price">
                                             R$ {{ "%.2f"|format(variacao.preco)|replace(".", ",") }}
                                             <small>/ {{ variacao.unidade_venda }}</small>
                                         </span>
+
+                                        <form
+                                            action="{{ url_for('carrinho.adicionar') }}"
+                                            method="POST"
+                                            class="add-to-cart-form"
+                                        >
+                                            {{ carrinho_form.csrf_token }}
+
+                                            <input
+                                                type="hidden"
+                                                name="variacao_id"
+                                                value="{{ variacao.id }}"
+                                            >
+
+                                            <label for="quantidade-{{ variacao.id }}">
+                                                Quantidade ({{ variacao.unidade_venda }})
+                                            </label>
+
+                                            <input
+                                                type="number"
+                                                id="quantidade-{{ variacao.id }}"
+                                                name="quantidade"
+                                                placeholder="Ex.: 0,500"
+                                                min="0.001"
+                                                step="0.001"
+                                                inputmode="decimal"
+                                                aria-describedby="ajuda-quantidade-{{ variacao.id }}"
+                                                required
+                                            >
+
+                                            <small
+                                                id="ajuda-quantidade-{{ variacao.id }}"
+                                                class="quantity-help"
+                                            >
+                                                Exemplos: 0,250 kg = 250 g;
+                                                0,500 kg = 500 g;
+                                                1,000 kg = 1 kg.
+                                            </small>
+
+                                            <button type="submit" class="add-cart-button">
+                                                Adicionar ao carrinho
+                                            </button>
+                                        </form>
+
+                                    </div>
 
                                     </div>
 

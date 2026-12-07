@@ -31,6 +31,11 @@ class Produto(db.Model):
 
     descricao = db.Column(db.Text)
 
+    imagem = db.Column(
+    db.String(255),
+    nullable=True
+    )
+
     ativo = db.Column(
         db.Boolean,
         nullable=False,

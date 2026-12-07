@@ -37,3 +37,5 @@ class Config:
     SESSION_COOKIE_SECURE = os.getenv(
         "SESSION_COOKIE_SECURE", "false"
     ).lower() in ("true", "1", "yes")
+
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024

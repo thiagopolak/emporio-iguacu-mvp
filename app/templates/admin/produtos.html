@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gerenciar produtos | Empório Iguaçu{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <span class="eyebrow">GESTÃO DA LOJA</span>
+
+    <h1>Gerenciamento de produtos</h1>
+
+    <p>
+        Gerencie as fotografias dos produtos
+        disponíveis no catálogo do Empório Iguaçu.
+    </p>
+
+    <a
+        href="{{ url_for('admin.dashboard') }}"
+        class="admin-button"
+    >
+        Voltar ao painel
+    </a>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="flash {{ categoria }}" role="status">
+                {{ mensagem }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="admin-product-grid">
+
+        {% for produto in produtos %}
+
+            <article class="admin-product-card">
+
+                <img
+                    src="{% if produto.imagem %}{{ url_for('static', filename='uploads/produtos/' ~ produto.imagem) }}{% else %}{{ url_for('static', filename='images/produto-sem-imagem.svg') }}{% endif %}"
+                    alt="Fotografia de {{ produto.nome }}"
+                    class="admin-product-image"
+                >
+
+                <div class="admin-product-info">
+
+                    <span class="category">
+                        {{ produto.categoria.nome }}
+                    </span>
+
+                    <h2>{{ produto.nome }}</h2>
+
+                    <p>
+                        {{ produto.descricao or
+                           "Sem descrição cadastrada." }}
+                    </p>
+
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                        action="{{ url_for(
+                            'admin.atualizar_imagem',
+                            produto_id=produto.id
+                        ) }}"
+                    >
+
+                        {{ imagem_form.hidden_tag() }}
+
+                        <div class="form-field">
+
+                            <label for="imagem-{{ produto.id }}">
+                                Fotografia do produto
+                            </label>
+
+                            {{ imagem_form.imagem(
+                                id="imagem-" ~ produto.id,
+                                class="form-control",
+                                accept=".jpg,.jpeg,.png,.webp"
+                            ) }}
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="admin-button"
+                        >
+                            Enviar fotografia
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p>Nenhum produto cadastrado.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

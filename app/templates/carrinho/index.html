@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Meu carrinho | Empório Iguaçu{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="section-heading">
+        <span class="eyebrow">SEU PEDIDO</span>
+
+        <h1>Meu carrinho</h1>
+
+        <p>
+            Confira os produtos e as quantidades selecionadas.
+        </p>
+    </div>
+
+    {% if itens %}
+
+        <div class="cart-items">
+
+            {% for item in itens %}
+
+                <article class="cart-item">
+
+                    <div class="cart-item-info">
+
+                        <h2>
+                            {{ item.variacao.produto.nome }}
+                        </h2>
+
+                        <p>
+                            {{ item.variacao.nome }}
+                        </p>
+
+                        <span class="cart-unit-price">
+                            R$
+                            {{ "%.2f"|format(item.preco_unitario)|replace(".", ",") }}
+                            / {{ item.variacao.unidade_venda }}
+                        </span>
+
+                    </div>
+
+                    <div class="cart-item-actions">
+
+                        <form
+                            action="{{ url_for('carrinho.atualizar', variacao_id=item.variacao.id) }}"
+                            method="POST"
+                            class="cart-update-form"
+                        >
+                            {{ csrf_form.csrf_token }}
+
+                            <label for="quantidade-cart-{{ item.variacao.id }}">
+                                Quantidade desejada (kg)
+                            </label>
+                            <small class="quantity-help">
+                                Ex.: 0,250 kg = 250 g; 0,500 kg = 500 g.
+                            </small>
+
+                            <input
+                                type="number"
+                                id="quantidade-cart-{{ item.variacao.id }}"
+                                name="quantidade"
+                                value="{{ '%.3f'|format(item.quantidade) }}"
+                                min="0.001"
+                                step="0.001"
+                                required
+                            >
+
+                            <button type="submit" class="admin-button">
+                                Atualizar
+                            </button>
+
+                        </form>
+
+                        <form
+                            action="{{ url_for('carrinho.remover', variacao_id=item.variacao.id) }}"
+                            method="POST"
+                        >
+                            {{ csrf_form.csrf_token }}
+
+                            <button type="submit" class="remove-cart-button">
+                                Remover
+                            </button>
+                        </form>
+
+                    </div>
+
+                    <div class="cart-subtotal">
+                        Subtotal
+
+                        <strong>
+                            R$
+                            {{ "%.2f"|format(item.subtotal)|replace(".", ",") }}
+                        </strong>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <span>Total estimado do pedido</span>
+
+            <strong>
+                R$ {{ "%.2f"|format(total)|replace(".", ",") }}
+            </strong>
+
+            <p>
+                O valor apresentado é uma estimativa baseada
+                nas quantidades e nos preços atuais do catálogo.
+            </p>
+
+        </div>
+
+        <div class="cart-footer-actions">
+
+            <a
+                href="{{ url_for('main.index') }}"
+                class="continue-shopping"
+            >
+                Continuar comprando
+            </a>
+
+            <a
+                href="{{ url_for('carrinho.finalizar') }}"
+                class="admin-button finish-order-button"
+            >
+                Finalizar pedido
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Seu carrinho está vazio.</h2>
+
+            <p>
+                Explore nosso catálogo e adicione os produtos
+                que deseja encomendar.
+            </p>
+
+            <a
+                href="{{ url_for('main.index') }}"
+                class="admin-button"
+            >
+                Ver produtos
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
